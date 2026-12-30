@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal Radar — which client renewals are due, and what money is at risk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Renewal Radar</div>
+    <p class="promise">Which client renewals are due, and how much money is about to leak.</p>
+    <p class="sub">Drop in your client list. It works out each client's next renewal from their start date and cycle, shows what is at risk in the next 30 days, and writes the renewal message from that client's own numbers. Nothing leaves this page.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls">
+    <div class="control">
+      <label class="label" for="file">Load a CSV</label>
+      <input type="file" id="file" accept=".csv,text/csv">
+      <p class="hint">Columns: <code>client, service, amount, start_date, cycle_days, notes</code>. Dates as YYYY-MM-DD.</p>
+    </div>
+    <div class="control">
+      <button id="sample" class="btn">Load the sample pipeline</button>
+      <button id="reset" class="btn ghost">Reset renewals I marked</button>
+    </div>
+  </section>
+
+  <section class="paste">
+    <label class="label" for="csvtext">Or paste CSV</label>
+    <textarea id="csvtext" rows="4" spellcheck="false" placeholder="client,service,amount,start_date,cycle_days,notes"></textarea>
+    <button id="parse" class="btn small">Read pasted CSV</button>
+  </section>
+
+  <section id="summary" class="summary" hidden>
+    <div class="card risk">
+      <div class="k">At risk in the next 30 days</div>
+      <div class="v" id="s-risk">₹0</div>
+      <div class="n" id="s-risk-note"></div>
+    </div>
+    <div class="card">
+      <div class="k">Renewal date already passed</div>
+      <div class="v" id="s-slipped">0</div>
+      <div class="n" id="s-slipped-note"></div>
+    </div>
+    <div class="card">
+      <div class="k">Due in the next 30 days</div>
+      <div class="v" id="s-due">0</div>
+      <div class="n" id="s-due-note"></div>
+    </div>
+    <div class="card">
+      <div class="k">Rows with a problem</div>
+      <div class="v" id="s-bad">0</div>
+      <div class="n">Flagged, not guessed.</div>
+    </div>
+  </section>
+
+  <section id="tablewrap" hidden>
+    <div class="tablehead">
+      <h2>Pipeline</h2>
+      <p class="hint" id="asof"></p>
+    </div>
+    <table id="table">
+      <thead>
+        <tr><th>Client</th><th>Service</th><th class="num">Amount</th><th>Next renewal</th><th class="num">Days</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section id="msgbox" class="msgbox" hidden>
+    <h2>Renewal message</h2>
+    <pre id="msgtext"></pre>
+    <button id="copy" class="btn small">Copy</button>
+    <span id="copied" class="copied" hidden>Copied</span>
+  </section>
+
+  <section id="errors" class="errors" hidden>
+    <h2>Problems in the file</h2>
+    <ul id="errorlist"></ul>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>Renewal Radar, built for hackmas 2026 (30–31 December 2026). Plain HTML, CSS and JavaScript, no backend, no trackers. Your CSV is read in the browser and never uploaded.</p>
+</footer>
+
+<script src="radar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
